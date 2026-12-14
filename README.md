@@ -1,15 +1,15 @@
 # Metaweights
 
-*Trasmissione dell’autorità simbolica in uno sciame bicamerale decentralizzato.*
+**How symbolic exchange can transfer authority in a decentralized bicameral swarm**
 
-I simboli di uno sciame possono trasportare anche il modo in cui chi li adotta attribuisce autorità alla voce collettiva? Questo repository raccoglie la bozza del paper e i materiali per riprodurre le statistiche dell’esperimento esplorativo.
+Can agents share symbols that change how their recipients weigh collective guidance? This repository contains the research draft and the data needed to reproduce the reported exploratory statistics.
 
-- [Bozza del paper](paper.md)
-- [Risultati per seed](data/metaweights-alpha.csv)
-- [Stime aggregate](data/metaweights-alpha-summary.json)
-- [Bicameral Protocol, il codice](https://github.com/bitsalv/bicameral-protocol)
+- [Paper draft](paper.md)
+- [Per-seed results](data/metaweights-alpha.csv)
+- [Aggregate estimates](data/metaweights-alpha-summary.json)
+- [Bicameral Protocol implementation](https://github.com/bitsalv/bicameral-protocol)
 
-Per ricalcolare le stime aggregate con Python 3:
+To reproduce the aggregate estimates:
 
 ```sh
 python3 scripts/summarize.py data/metaweights-alpha.csv

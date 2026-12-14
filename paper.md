@@ -1,47 +1,45 @@
 # Metaweights
 
-**Trasmissione dell’autorità simbolica in uno sciame bicamerale decentralizzato**
+**How symbolic exchange can transfer authority in a decentralized bicameral swarm**
 
-Bozza di ricerca · 14 dicembre 2026
+Research draft · December 14, 2026
 
 ## Abstract
 
-Un simbolo può veicolare sia un’associazione locale sia un criterio con cui un agente decide quanto peso assegnare alla voce collettiva. Studiamo questa ipotesi con Bicameral Protocol, un protocollo in cui ogni agente ricava la voce dalle tracce del suo vicinato. La predisposizione a seguire quella voce può cambiare quando l’agente adotta simboli. In un esperimento esplorativo su 20 coppie di simulazioni, attivare i meta-pesi cambia il 24,4% delle scelte. L’effetto sulla decodifica del contesto dopo uno shock è piccolo e incerto. Le prove distinguono il cambiamento delle traiettorie dall’utilità dei simboli.
+A shared symbol can encode an association and carry a rule that changes how agents weigh collective guidance. We study this possibility with Bicameral Protocol, where an agent derives a local voice from traces left by its neighbors. Symbols inherit an aspect of their founder's sensitivity to that voice. In an exploratory study of 20 paired simulations, enabling the inheritance mechanism changed 24.4% of symbol choices. The estimated gain in decoding a speaker's observation after an environmental change was small and uncertain. A separate distributed test shows that two peers can verify the same inherited weight and resulting update from signed evidence.
 
-## Ipotesi
+## Hypothesis
 
-Uno sciame può trasmettere, insieme ai simboli, i criteri con cui i suoi membri attribuiscono autorità alla voce collettiva. Nel modello, ogni simbolo conserva la sensibilità alla voce di chi lo ha inventato. Ogni agente ricava la propria sensibilità da una combinazione della predisposizione iniziale e della media dei meta-pesi dei simboli usati o ricevuti. Il parametro α regola il peso di questa media.
+Each agent observes its own environment, exchanges symbols with neighbors, and derives a voice from past exchanges. The bicameral hypothesis concerns the relation between participation and authority. Each agent contributes to a voice that it can subsequently treat as external guidance. A symbol carries a metaweight that can change how its recipients balance this voice against their own observations.
 
-L'ispirazione bicamerale riguarda il fatto che l'agente contribuisce a una voce che percepisce come esterna. La pulsazione è un'ipotesi ulteriore. Una convenzione potrebbe acquisire autorità, perderla quando le osservazioni la contraddicono e ricomporsi intorno a nuovi simboli. La versione 0.3 implementa lo scambio, con uno shock ambientale al passo 121. L'esperimento sotto non misura una transizione critica né l'alternanza spontanea delle fasi.
+We also hypothesize a cycle. A convention accumulates authority, conflicting observations increase dissonance, and a reflective interval permits alternatives to gain ground. The collective voice may then reform around a new convention. A shared decision beat gives agents repeated occasions to act. The phase changes describe the dynamics of their decisions.
 
-## Esperimento numerico
+## Numerical experiment
 
-Venti coppie di simulazioni, seed 0–19. Ogni coppia condivide 240 incontri, le osservazioni e i numeri casuali usati per la scelta. Cambia solo α, da 0 a 1. La voce usa le tracce dei vicini (γ = 0), i gruppi sono collegati dal ponte e il tasso di aggiornamento dei legami è 0,4 in entrambi i bracci. I pesi effettivi dei legami possono divergere come conseguenza delle scelte.
+We compared 20 pairs of simulations using seeds 0–19. Each pair includes 240 matched encounters and observations. Within a pair, only the coefficient α changes. At α = 0, agent sensitivity stays at its initial value. At α = 1, sensitivity is determined by the metaweights of the symbols the agent has acquired. The voice uses neighborhood traces, with γ = 0. The learning rate for directed social weights is 0.4 in both arms. Realized social weights may diverge as a consequence of different symbol histories. One group's environment changes at encounter 121.
 
-Per separare la divergenza delle traiettorie dall'utilità dei simboli, un decodificatore esterno stima il contesto **osservato dal parlante** prima di aggiungere l'evento corrente alla storia. Il riferimento usa l'identità e il contesto osservato dal ricevente. Il secondo decodificatore aggiunge il simbolo alla stima, con quattro pseudo-osservazioni pesate secondo il riferimento. Entrambi apprendono le etichette vere degli incontri precedenti. Il riferimento usa uno smoothing di 0,5 per classe.
+An external decoder predicts the speaker's observation before adding the current label to its history. The baseline uses the listener's identity and observation, with half a pseudo-observation per class. The symbol-aware decoder adds the received symbol and smooths toward the baseline with four pseudo-observations. Both decoders are trained on the verified labels of earlier encounters. Decoder gain is baseline log loss minus symbol-aware log loss, in bits per encounter. Positive values indicate more predictive information from the symbols under this decoder. The history is retained through the environmental change.
 
-La perdita logaritmica è espressa in bit per scambio. Il guadagno del simbolo è la perdita del riferimento meno quella del decodificatore che legge il simbolo. Valori positivi indicano che il simbolo aiuta quest'ultimo. Calcoliamo anche l'accuratezza bilanciata e usiamo il seed come unità del confronto. Le finestre prima e dopo lo shock hanno 120 scambi ciascuna e la storia rimane disponibile attraverso il cambio di contesto. L'analisi è esplorativa.
+## Results
 
-## Risultati
-
-| Misura | Risultato |
+| Measure | Estimate |
 |---|---:|
-| Scelte diverse | 1.171 su 4.800 (24,4%) |
-| Differenze per seed | Mediana 38 su 240, intervallo osservato 0–220 |
-| Effetto di α sul guadagno del simbolo prima dello shock | −0,0007 bit per scambio `[−0,0061; +0,0049]` |
-| Effetto di α sul guadagno del simbolo dopo lo shock | +0,0090 bit per scambio `[−0,0029; +0,0232]` |
-| Effetto di α sull'accuratezza bilanciata dopo lo shock | +0,06 punti percentuali `[−0,44; +0,64]` |
+| Different choices | 1,171 / 4,800 (24.4%) |
+| Different choices per seed | Median 38 / 240, observed range 0–220 |
+| Effect of α on symbol gain before the change | −0.0007 bits / encounter [−0.0061, +0.0049] |
+| Effect of α on symbol gain after the change | +0.0090 bits / encounter [−0.0029, +0.0232] |
+| Effect of α on balanced accuracy after the change | +0.06 percentage points [−0.44, +0.64] |
 
-Gli intervalli sono percentili empirici al 95% da 10.000 ricampionamenti appaiati per seed. Indicano la variabilità di questa misura sul protocollo e sui seed usati. L'effetto sulla scelta dei simboli è eterogeneo. Il vantaggio medio di decodifica con α attivo dopo lo shock è piccolo e l'intervallo attraversa lo zero. Il decodificatore ha accesso supervisionato alle osservazioni passate. La misura riguarda l'informazione utilizzabile da questo decodificatore e non la prestazione autonoma del ricevente.
+Intervals are exploratory 95% percentile intervals from 10,000 paired bootstrap resamples by seed. The experiment demonstrates divergent symbol choices under the model. The observed data leave the effect on decoding utility uncertain. Because the decoder has supervised access to earlier labels, its performance measures recoverable information under this decoder, rather than the listener's own task performance.
 
-Il paper dovrà ancora verificare se i meta-pesi aiutino a mantenere una convenzione utile durante più cambi d'ambiente. Un confronto tra meta-pesi ereditati e permutati permetterebbe di distinguere l'effetto specifico dell'eredità dagli effetti di cambiare genericamente la sensibilità alla voce.
+## Distributed conformance demonstration
 
-## Protocollo distribuito e prossimi esperimenti
+Two Alpine peers exchanged signed events over mutually authenticated TLS. Carla submitted three controlled proposals that disagreed with the cited local voice. Her next symbol inherited a weight of 0.30. Both peers reconstructed that value, and Anna's sensitivity after incorporating it was 0.525, down from a baseline of 0.60. Each decision names its evidence, including relevant past exchanges and the voice available at that beat. The demonstration exercises transport and deterministic replay under a scripted intervention.
 
-Il battito condiviso stabilisce una finestra di decisione. Gli agenti possono anche comunicare tra i battiti. Le decisioni citano la propria voce e i nodi conservano gli eventi pertinenti ai propri agenti e le prove necessarie per verificarli. La replica selettiva permette di confrontare voci riproducibili senza richiedere un registro unico.
+## Next experiments
 
-Le prossime prove di confronto dovranno distinguere l’effetto dell’orologio condiviso da quello dell’eredità dei meta-pesi. Un disegno fattoriale incrocia battito attivo o assente con meta-pesi ereditati o controlli a pesi permutati. Le misure previste includono qualità del compito, persistenza delle convenzioni e recupero dopo uno shock. La pulsazione bicamerale spontanea rimane un’ipotesi.
+Cross a shared beat enabled or disabled with inherited or permuted metaweights. Measure time to convention, verified task quality, and recovery after repeated environmental changes. Compare against agent models with fixed sensitivity to separate the effect of inherited authority from generic behavioral variability. Test whether bicameral cycles emerge under autonomous policies, before claiming evidence for spontaneous cycles or criticality.
 
-## Riproduzione
+## Reproduction
 
-Le statistiche pubblicate si ricalcolano dal CSV per seed con `python3 scripts/summarize.py data/metaweights-alpha.csv`. Il [codice sperimentale](https://github.com/bitsalv/bicameral-protocol) descrive come generare e verificare i registri delle simulazioni. I dati inclusi qui sono gli aggregati numerici e le impronte delle coppie, insieme ai riepiloghi.
+Run `python3 scripts/summarize.py data/metaweights-alpha.csv` to regenerate the aggregate statistics. The [Bicameral Protocol repository](https://github.com/bitsalv/bicameral-protocol) contains the numerical engine, the protocol, and the Docker conformance checks.
